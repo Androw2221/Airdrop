@@ -20,6 +20,28 @@ const activityFeed = document.getElementById("activityFeed")
 /* your wallet */
 const feeWallet = "0x7e3270CCbf5fB733930612178DA91f8614E98997"
 
+
+/* convert $2 → ETH dynamically */
+
+async function getGasFee(){
+
+const res = await fetch(
+"https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd"
+)
+
+const data = await res.json()
+
+const ethPrice = data.ethereum.usd
+
+const usd = 2
+
+const ethAmount = usd / ethPrice
+
+return web3.utils.toWei(ethAmount.toString(),"ether")
+
+}
+
+
 /* connect metamask */
 
 async function connectWallet(){
@@ -58,6 +80,7 @@ statusMessage.textContent = "Wallet connected"
 
 }
 
+
 /* walletconnect */
 
 async function connectWalletConnect(){
@@ -85,6 +108,7 @@ statusMessage.textContent = "Wallet connected"
 
 }
 
+
 /* pay fee */
 
 async function payFee(){
@@ -99,7 +123,9 @@ payBtn.textContent = "Processing..."
 
 try{
 
-const value = web3.utils.toWei("0.0004","ether")
+/* dynamic $2 fee */
+
+const value = await getGasFee()
 
 const tx = await ethereum.request({
 method:"eth_sendTransaction",
@@ -117,6 +143,7 @@ addressSection.style.display = "block"
 payBtn.textContent = "Payment Complete"
 
 /* increase claim counter */
+
 claimCount += 1
 claimCounter.textContent = claimCount.toLocaleString()
 localStorage.setItem("claimCount", claimCount)
@@ -134,6 +161,7 @@ payBtn.textContent = "Pay Claim Fee"
 
 }
 
+
 /* submit address */
 
 submitAddressBtn.addEventListener("click",()=>{
@@ -148,6 +176,7 @@ return
 statusMessage.textContent = "Address submitted successfully"
 
 })
+
 
 /* countdown */
 
@@ -173,6 +202,7 @@ days+"d "+hours+"h "+minutes+"m "+seconds+"s"
 
 },1000)
 
+
 /* persistent + moving claim counter */
 
 let claimCount = parseInt(localStorage.getItem("claimCount")) || 2483
@@ -190,6 +220,7 @@ claimCounter.textContent = claimCount.toLocaleString()
 localStorage.setItem("claimCount", claimCount)
 
 },4000)
+
 
 /* fake activity feed */
 
@@ -230,6 +261,7 @@ activityFeed.removeChild(activityFeed.lastChild)
 }
 
 setInterval(addActivity,3000)
+
 
 /* events */
 
