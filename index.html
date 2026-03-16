@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreeCoin Claim</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3-provider/dist/umd/index.min.js"></script>
+<script src="https://unpkg.com/web3modal"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+<div class="logo">🚀 FREECOIN</div>
+
+<button id="connectWalletBtn" class="wallet-btn" type="button">
+Connect Wallet
+</button>
+
+</header>
+
+
+<div class="container">
+
+<div class="card">
+
+<h1>Claim Free Coin</h1>
+
+<p class="subtitle">
+Connect wallet and pay small claim fee to receive reward
+</p>
+
+
+<div class="details">
+
+<div class="detail-row">
+<span>Reward</span>
+<strong>1000 FREECOIN</strong>
+</div>
+
+<div class="detail-row">
+<span>Network</span>
+<strong>Base</strong>
+</div>
+
+<div class="detail-row">
+<span>Claim Fee</span>
+<strong>$1</strong>
+</div>
+
+</div>
+
+
+<p class="claim-count">
+🔥 <span id="claimCount">2483</span> users already claimed today
+</p>
+
+
+<p class="timer">
+Claim ends in <span id="countdown">Loading...</span>
+</p>
+
+
+<div class="activity-box">
+
+<h3>Recent Claims</h3>
+
+<div id="activityFeed"></div>
+
+</div>
+
+
+<button id="walletConnectBtn" class="secondary-btn" type="button">
+Connect WalletConnect
+</button>
+
+
+<button id="payFeeBtn" class="claim-btn" type="button">
+Pay Claim Fee
+</button>
+
+
+<div class="status-box">
+
+<div class="status-row">
+Wallet
+<span id="walletAddress">Not connected</span>
+</div>
+
+<div class="status-row">
+Status
+<span id="statusMessage">Waiting for action</span>
+</div>
+
+<div class="status-row">
+Transaction
+<span id="txHash">None</span>
+</div>
+
+</div>
+
+
+<div id="addressSection" style="display:none">
+
+<input
+id="receiveAddress"
+placeholder="Enter wallet address"
+/>
+
+<button id="submitAddressBtn" type="button">
+Submit Address
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
